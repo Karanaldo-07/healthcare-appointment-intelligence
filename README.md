@@ -54,7 +54,7 @@ Choose a date, then score an invented slot. POST /predict takes lead_days, weekd
 
 ## Validation and scope
 
-Local pytest run — 5 passed, 1 warning in 3.53s. Edge was used to exercise the local interface. Hosted checks run separately. Portfolio prototype without clinical validation. Never deny care or overbook from these estimates. Full-day comparisons include bookings added during that day. They are retrospective, not forecasts made before opening. Repeated patients and a short period limit independence. False positive rates were 39.6% for F and 36.9% for M. Binary recorded groups and omitted access barriers limit the audit.
+Local pytest run — 5 passed with warnings treated as errors. Edge was used to exercise the local interface. Hosted checks run separately. Portfolio prototype without clinical validation. Never deny care or overbook from these estimates. Full-day comparisons include bookings added during that day. They are retrospective, not forecasts made before opening. Repeated patients and a short period limit independence. False positive rates were 39.6% for F and 36.9% for M. Binary recorded groups and omitted access barriers limit the audit.
 
 **Next experiment** — Test a capacity-constrained reminder policy on a new period using randomized outreach and include an uncalibrated challenger.
 
