@@ -43,6 +43,8 @@ uv venv --python 3.12 --seed
 
 Install uv first or use `python -m venv .venv` with Python 3.12 instead of line one. On Linux use `python3.12 -m venv .venv` and `.venv/bin/python`. Open [the dashboard](http://127.0.0.1:8000) and [interactive API docs](http://127.0.0.1:8000/docs). Stop with Ctrl+C. The report is included for quick viewing. Run the pipeline before testing all features. Rebuild from the repository root. Restart the server after rebuilding. Only load artifacts generated locally. A Dockerfile is supplied for optional container builds. The image downloads and trains at startup. The container runs as an unprivileged user with write access to the cache and report. On a fresh start it needs network access to download and verify the training data. For a local build use the commands below. The first launch downloads the source and writes artifacts inside the disposable container.
 
+GitHub Actions runs `python pipeline.py` before pytest. The pipeline downloads the checksum-pinned dataset and trains the model from scratch. The job checks the generated files and fails if any test skips or if `test_batch` is missing. To exercise individual and batch appointment scoring locally, run the pipeline first with network access. The files under `.cache/` stay on the runner.
+
 ```powershell
 docker build -t clinic-demo .
 docker run --rm -p 127.0.0.1:8000:8000 clinic-demo
