@@ -1,4 +1,4 @@
-# Healthcare appointment attendance and capacity planning
+# Appointment No-Show Risk and Capacity Planning
 
 Estimate aggregate attendance and the size of an optional reminder queue from scheduling information. No personal health history enters the model.
 
@@ -65,4 +65,6 @@ Local pytest run — 5 passed, 1 warning in 3.53s. Edge was used to exercise the
 
 [Learning path](LEARNING_GUIDE.md) · [Interview practice](INTERVIEW_GUIDE.md) · [Résumé notes](RESUME_GUIDE.md)
 
-[Karan Sampat Bise](https://github.com/Karanaldo-07) · AI-assisted portfolio project · [MIT code license](LICENSE)
+[Karan Sampat Bise](https://github.com/Karanaldo-07) · [MIT code license](LICENSE)
+
+**Machine Learning Project** · Personal portfolio work. AI tools supported development and documentation.

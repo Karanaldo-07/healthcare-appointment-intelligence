@@ -1,8 +1,8 @@
-# Healthcare appointment attendance and capacity planning
+# Appointment No-Show Risk and Capacity Planning
 
 Estimate aggregate attendance and the size of an optional reminder queue from scheduling information. No personal health history enters the model.
 
-List under personal projects. This is AI-assisted work. Use these bullets after reproducing the results and checking that you can explain the code. No employment or production deployment is implied.
+List under personal projects. Use these bullets after reproducing the results and checking that you can explain the code. No employment or production deployment is implied.
 
 - Validated 110,527 appointment records and profiled attendance by waiting interval in SQL.
 - Compared logistic regression, random forest and XGBoost across four temporal partitions.

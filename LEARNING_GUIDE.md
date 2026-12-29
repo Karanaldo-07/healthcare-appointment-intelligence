@@ -1,4 +1,4 @@
-# Learn Healthcare appointment attendance and capacity planning
+# Learning guide · Appointment No-Show Risk and Capacity Planning
 
 Start with Python functions, DataFrame indexing, HTTP and basic probability. Review isotonic regression, precision–recall analysis, joblib. Keep a copy of the baseline report before experimenting.
 
