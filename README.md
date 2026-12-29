@@ -41,12 +41,14 @@ uv venv --python 3.12 --seed
 .\.venv\Scripts\python -m uvicorn app:app --port 8000
 ```
 
-Install uv first or use `python -m venv .venv` with Python 3.12 instead of line one. On Linux use `python3.12 -m venv .venv` and `.venv/bin/python`. Open [the dashboard](http://127.0.0.1:8000) and [interactive API docs](http://127.0.0.1:8000/docs). Stop with Ctrl+C. The report is included for quick viewing. Run the pipeline before testing all features. Rebuild from the repository root. Restart the server after rebuilding. Only load artifacts generated locally. A Dockerfile is supplied for optional container builds. The image downloads and trains at startup. The container workflow tests the built image offline, including write access to report.json. Live training inside Docker still requires network access. For a local build use the commands below. The first launch downloads the source and writes artifacts inside the disposable container.
+Install uv first or use `python -m venv .venv` with Python 3.12 instead of line one. On Linux use `python3.12 -m venv .venv` and `.venv/bin/python`. Open [the dashboard](http://127.0.0.1:8000) and [interactive API docs](http://127.0.0.1:8000/docs). Stop with Ctrl+C. The report is included for quick viewing. Run the pipeline before testing all features. Rebuild from the repository root. Restart the server after rebuilding. Only load artifacts generated locally. A Dockerfile is supplied for optional container builds. The image downloads and trains at startup. The container runs as an unprivileged user with write access to the cache and report. On a fresh start it needs network access to download and verify the training data. For a local build use the commands below. The first launch downloads the source and writes artifacts inside the disposable container.
 
 ```powershell
 docker build -t clinic-demo .
 docker run --rm -p 127.0.0.1:8000:8000 clinic-demo
 ```
+
+From a second terminal run `python smoke.py` in the repository root. It waits up to ten minutes for the dashboard and report. It verifies the holdout counts, scores two synthetic slots individually and in a batch, and checks invalid input handling. The pipeline removes the downloaded appointment archive after training. GitHub Actions also checks the generated artifacts and runs pytest inside the running image.
 
 Choose a date, then score an invented slot. POST /predict takes lead_days, weekday (Monday 0) and booking_hour (UTC). POST /batch accepts 1–500 such records. Effects are probability differences after replacing one field with its training reference. Do not supply patient information.
 
